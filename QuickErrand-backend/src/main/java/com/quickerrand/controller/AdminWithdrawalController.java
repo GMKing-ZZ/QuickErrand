@@ -7,10 +7,14 @@ import com.quickerrand.service.WithdrawalService;
 import com.quickerrand.vo.WithdrawalRecordVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
+import javax.validation.constraints.NotEmpty;
+import java.util.List;
 
 /**
  * 管理员提现审核管理控制器
@@ -51,6 +55,29 @@ public class AdminWithdrawalController {
     public Result<Void> markTransferred(@PathVariable Long id) {
         withdrawalService.markWithdrawalTransferred(id);
         return Result.success();
+    }
+
+    @ApiOperation("删除提现记录")
+    @PostMapping("/delete")
+    public Result<Integer> deleteWithdrawal(@RequestBody DeleteRequest request) {
+        if (request == null || request.getIds() == null || request.getIds().isEmpty()) {
+            return Result.success(0);
+        }
+        int deleted = withdrawalService.deleteWithdrawalRecords(request.getIds());
+        return Result.success(deleted);
+    }
+
+    @ApiOperation("删除单条提现记录")
+    @DeleteMapping("/{id}")
+    public Result<Void> deleteWithdrawalById(@PathVariable Long id) {
+        withdrawalService.deleteWithdrawalRecord(id);
+        return Result.success();
+    }
+
+    @Data
+    public static class DeleteRequest {
+        @NotEmpty(message = "待删除记录ID不能为空")
+        private List<Long> ids;
     }
 }
 

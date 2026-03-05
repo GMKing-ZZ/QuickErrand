@@ -207,7 +207,38 @@
           <el-descriptions-item label="取消时间" :span="2" v-if="currentOrder.cancelTime">
             {{ currentOrder.cancelTime }}
           </el-descriptions-item>
+          <el-descriptions-item label="物品描述" :span="2" v-if="currentOrder.itemDescription">
+            {{ currentOrder.itemDescription }}
+          </el-descriptions-item>
         </el-descriptions>
+        <div v-if="itemImages.length > 0" class="item-images-section">
+          <div class="section-title">物品图片</div>
+          <div class="image-gallery">
+            <el-image
+              v-for="(img, index) in itemImages"
+              :key="index"
+              :src="img"
+              :preview-src-list="itemImages"
+              :initial-index="index"
+              fit="cover"
+              class="item-image"
+            >
+              <template #error>
+                <div class="image-error">
+                  <el-icon><Picture /></el-icon>
+                  <span>加载失败</span>
+                </div>
+              </template>
+            </el-image>
+          </div>
+        </div>
+        <div v-else-if="hasInvalidImages" class="item-images-section">
+          <div class="section-title">物品图片</div>
+          <div class="invalid-images-tip">
+            <el-icon><WarningFilled /></el-icon>
+            <span>该订单的物品图片为临时文件，无法在管理后台查看</span>
+          </div>
+        </div>
       </div>
       <template #footer>
         <div class="dialog-footer">
@@ -271,7 +302,7 @@
 <script setup>
 import { ref, reactive, onMounted, computed } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { Setting, ShoppingCart, Edit } from '@element-plus/icons-vue'
+import { Setting, ShoppingCart, Edit, Picture, WarningFilled } from '@element-plus/icons-vue'
 import { getOrderList, getOrderDetail, batchDeleteOrders, updateOrderStatus, deleteOrder } from '@/api/order'
 import PageHeader from '@/components/PageHeader.vue'
 
@@ -299,6 +330,52 @@ const statusLabelMap = computed(() => {
     map[item.value] = item.label
   })
   return map
+})
+
+const itemImages = computed(() => {
+  if (!currentOrder.value || !currentOrder.value.itemImages) {
+    return []
+  }
+  try {
+    const images = JSON.parse(currentOrder.value.itemImages)
+    if (!Array.isArray(images)) {
+      return []
+    }
+    return images.filter(img => {
+      if (!img || typeof img !== 'string') {
+        return false
+      }
+      if (img.startsWith('http://tmp/') || img.startsWith('https://tmp/') || 
+          img.startsWith('tmp/') || img.startsWith('wxfile://')) {
+        return false
+      }
+      return true
+    })
+  } catch (e) {
+    console.error('解析物品图片失败:', e)
+    return []
+  }
+})
+
+const hasInvalidImages = computed(() => {
+  if (!currentOrder.value || !currentOrder.value.itemImages) {
+    return false
+  }
+  try {
+    const images = JSON.parse(currentOrder.value.itemImages)
+    if (!Array.isArray(images)) {
+      return false
+    }
+    return images.some(img => {
+      if (!img || typeof img !== 'string') {
+        return false
+      }
+      return img.startsWith('http://tmp/') || img.startsWith('https://tmp/') || 
+             img.startsWith('tmp/') || img.startsWith('wxfile://')
+    })
+  } catch (e) {
+    return false
+  }
 })
 
 const searchForm = reactive({
@@ -674,5 +751,76 @@ const handleDetailUpdateStatus = () => {
 .status-dot.closed {
   background-color: #9ca3af;
   box-shadow: 0 0 0 2px rgba(156, 163, 175, 0.2);
+}
+
+.item-images-section {
+  margin-top: 24px;
+  padding: 16px;
+  background: var(--qe-surface);
+  border-radius: var(--qe-radius-md);
+  border: 1px solid var(--qe-border-lighter);
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--qe-text);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--qe-border-lighter);
+}
+
+.image-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.item-image {
+  width: 100px;
+  height: 100px;
+  border-radius: var(--qe-radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid var(--qe-border-lighter);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.item-image:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.image-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: var(--qe-bg);
+  color: var(--qe-text-muted);
+  font-size: 12px;
+}
+
+.image-error .el-icon {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.invalid-images-tip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #fef3c7;
+  border-radius: var(--qe-radius-md);
+  color: #92400e;
+  font-size: 14px;
+}
+
+.invalid-images-tip .el-icon {
+  font-size: 18px;
+  color: #f59e0b;
 }
 </style>

@@ -175,6 +175,21 @@
           </el-descriptions-item>
         </el-descriptions>
 
+        <div v-if="getTagList(currentReview.tags).length > 0" class="review-tags">
+          <div class="tags-label">评价标签</div>
+          <div class="tags-list">
+            <el-tag
+              v-for="(tag, index) in getTagList(currentReview.tags)"
+              :key="index"
+              type="primary"
+              effect="light"
+              class="tag-item"
+            >
+              {{ tag }}
+            </el-tag>
+          </div>
+        </div>
+
         <div v-if="currentReview.images" class="review-images">
           <div class="images-label">评价图片</div>
           <div class="images-list">
@@ -327,6 +342,19 @@ const getImageList = (images) => {
   return images.split(',').filter(url => url.trim())
 }
 
+const getTagList = (tags) => {
+  if (!tags) return []
+  try {
+    const parsed = JSON.parse(tags)
+    if (Array.isArray(parsed)) {
+      return parsed.filter(tag => tag && tag.trim())
+    }
+  } catch (e) {
+    // 如果不是JSON格式，尝试逗号分隔
+  }
+  return tags.split(',').filter(tag => tag.trim())
+}
+
 const handleBatchDelete = () => {
   if (selectedRows.value.length === 0) {
     ElMessage.warning('请至少选择一条记录')
@@ -374,6 +402,26 @@ const handleBatchDelete = () => {
 
 .review-detail {
   padding: 20px 0;
+}
+
+.review-tags {
+  margin-top: 20px;
+}
+
+.tags-label {
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: var(--qe-text-secondary);
+}
+
+.tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-item {
+  border-radius: 16px;
 }
 
 .review-images {

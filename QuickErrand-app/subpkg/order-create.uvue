@@ -261,6 +261,7 @@ import type { AddressInfo } from '@/common/api/address.uts'
 import { getAddressList } from '@/common/api/address.uts'
 import { getUserInfo } from '@/common/api/user.uts'
 import { MAP_CONFIG } from '@/common/config/map.uts'
+import { upload } from '@/common/utils/request.uts'
 
 export default {
   data() {
@@ -983,33 +984,14 @@ export default {
       try {
         const uploadPromises = tempFilePaths.map((tempFilePath) => {
           return new Promise<string>((resolve, reject) => {
-            // 这里需要调用实际的上传接口
-            // 暂时先使用临时路径，实际应该上传到服务器后获取URL
-            // TODO: 实现图片上传接口
-            uni.uploadFile({
-              url: '', // 需要配置上传接口地址
-              filePath: tempFilePath,
-              name: 'file',
-              success: (uploadRes) => {
-                try {
-                  const data = JSON.parse(uploadRes.data)
-                  if (data.code === 200 && data.data) {
-                    resolve(data.data)
-                  } else {
-                    reject(new Error(data.message || '上传失败'))
-                  }
-                } catch (e) {
-                  // 如果解析失败，暂时使用临时路径
-                  console.warn('上传接口返回格式异常，使用临时路径:', e)
-                  resolve(tempFilePath)
-                }
-              },
-              fail: (err) => {
-                console.warn('图片上传失败，使用临时路径:', err)
-                // 暂时使用临时路径，实际应该提示用户上传失败
-                resolve(tempFilePath)
-              }
-            })
+            upload('/file/upload/order-item', tempFilePath, {})
+              .then((url: string) => {
+                resolve(url)
+              })
+              .catch((err: any) => {
+                console.error('图片上传失败:', err)
+                reject(err)
+              })
           })
         })
 

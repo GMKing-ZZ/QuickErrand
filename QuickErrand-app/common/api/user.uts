@@ -34,6 +34,7 @@ export type LoginResponse = {
  * 更新用户信息参数
  */
 export type UpdateUserInfoParams = {
+  username?: string
   nickname?: string
   avatar?: string
   gender?: number

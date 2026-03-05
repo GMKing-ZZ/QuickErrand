@@ -194,12 +194,35 @@ public class AdminEarningsController {
         return Result.success(updated);
     }
 
-    /**
-     * 手动结算请求
-     */
+    @ApiOperation("删除收益记录")
+    @PostMapping("/delete")
+    public Result<Integer> deleteEarnings(@RequestBody DeleteRequest request) {
+        if (request == null || request.getIds() == null || request.getIds().isEmpty()) {
+            return Result.success(0);
+        }
+
+        int deleted = earningsRecordMapper.deleteBatchIds(request.getIds());
+        log.info("管理员删除收益记录，ids={}，删除数量={}", request.getIds(), deleted);
+        return Result.success(deleted);
+    }
+
+    @ApiOperation("删除单条收益记录")
+    @DeleteMapping("/{id}")
+    public Result<Void> deleteEarningsById(@PathVariable Long id) {
+        earningsRecordMapper.deleteById(id);
+        log.info("管理员删除单条收益记录，id={}", id);
+        return Result.success();
+    }
+
     @Data
     public static class SettleRequest {
         @NotEmpty(message = "待结算记录ID不能为空")
+        private List<Long> ids;
+    }
+
+    @Data
+    public static class DeleteRequest {
+        @NotEmpty(message = "待删除记录ID不能为空")
         private List<Long> ids;
     }
 }

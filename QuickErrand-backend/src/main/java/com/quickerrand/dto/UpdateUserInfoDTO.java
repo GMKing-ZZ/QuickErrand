@@ -14,6 +14,12 @@ import javax.validation.constraints.Pattern;
 public class UpdateUserInfoDTO {
 
     /**
+     * 用户名
+     */
+    @Pattern(regexp = "^[a-zA-Z0-9_]{4,20}$", message = "用户名格式不正确，需4-20位字母、数字或下划线")
+    private String username;
+
+    /**
      * 昵称
      */
     private String nickname;

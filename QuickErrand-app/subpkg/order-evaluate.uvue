@@ -256,7 +256,7 @@ export default {
           uni.showLoading({ title: '上传中...' })
           try {
             for (const p of paths) {
-              const url = await upload('/file/upload', p)
+              const url = await upload('/file/upload/review', p, { orderId: this.orderId })
               if (url) {
                 this.imageList.push(url as string)
               }

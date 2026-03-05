@@ -68,4 +68,18 @@ public interface RunnerInfoService extends IService<RunnerInfo> {
      */
     RunnerPublicInfoVO getRunnerPublicInfo(Long runnerUserId);
 
+    /**
+     * 删除认证申请记录
+     *
+     * @param runnerInfoId 跑腿员信息ID
+     */
+    void deleteAuthApplication(Long runnerInfoId);
+
+    /**
+     * 批量删除认证申请记录
+     *
+     * @param runnerInfoIds 跑腿员信息ID列表
+     */
+    void batchDeleteAuthApplications(java.util.List<Long> runnerInfoIds);
+
 }

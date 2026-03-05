@@ -32,3 +32,24 @@ export function markWithdrawalTransferred(id) {
   })
 }
 
+/**
+ * 删除单条提现记录
+ */
+export function deleteWithdrawalById(id) {
+  return request({
+    url: `/admin/withdrawal/${id}`,
+    method: 'delete'
+  })
+}
+
+/**
+ * 批量删除提现记录
+ */
+export function deleteWithdrawalBatch(ids) {
+  return request({
+    url: '/admin/withdrawal/delete',
+    method: 'post',
+    data: { ids }
+  })
+}
+

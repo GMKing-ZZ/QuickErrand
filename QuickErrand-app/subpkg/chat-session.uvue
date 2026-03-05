@@ -525,6 +525,9 @@ export default {
         url: `${requestConfig.baseURL}/chat/upload`,
         filePath: tempFilePath,
         name: 'file',
+        formData: {
+          orderId: this.orderId.toString()
+        },
         header: {
           'Authorization': `Bearer ${userState.token}`
         },

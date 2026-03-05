@@ -23,6 +23,16 @@ export function approveAuth(data) {
 }
 
 /**
+ * 删除认证申请记录
+ */
+export function deleteAuthApplication(id) {
+  return request({
+    url: `/admin/runnerAuth/${id}`,
+    method: 'delete'
+  })
+}
+
+/**
  * 批量删除认证申请
  */
 export function batchDeleteAuthApplications(ids) {

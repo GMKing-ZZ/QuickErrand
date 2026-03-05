@@ -41,19 +41,26 @@ public class AdminController {
     @ApiOperation("管理员登录")
     @PostMapping("/login")
     public Result<AdminLoginVO> login(@Validated @RequestBody AdminLoginDTO loginDTO) {
+        log.info("管理员登录请求，用户名：{}", loginDTO.getUsername());
+        
         // 查询用户
         User user = userService.getUserByUsername(loginDTO.getUsername());
         if (user == null) {
+            log.warn("用户不存在：{}", loginDTO.getUsername());
             return Result.error("用户名或密码错误");
         }
 
+        log.info("查询到用户：id={}, username={}, userType={}", user.getId(), user.getUsername(), user.getUserType());
+
         // 验证用户类型（必须是管理员）
         if (user.getUserType() != 3) {
+            log.warn("用户类型不是管理员：{}", user.getUserType());
             return Result.error("无权限访问管理后台");
         }
 
         // 验证密码
         if (!passwordEncoder.matches(loginDTO.getPassword(), user.getPassword())) {
+            log.warn("密码验证失败");
             return Result.error("用户名或密码错误");
         }
 

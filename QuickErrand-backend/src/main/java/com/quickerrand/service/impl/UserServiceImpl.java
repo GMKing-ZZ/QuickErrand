@@ -14,6 +14,7 @@ import com.quickerrand.dto.UserQueryDTO;
 import com.quickerrand.dto.WxLoginDTO;
 import com.quickerrand.entity.User;
 import com.quickerrand.exception.BusinessException;
+import com.quickerrand.mapper.AddressMapper;
 import com.quickerrand.mapper.UserMapper;
 import com.quickerrand.service.SmsService;
 import com.quickerrand.service.UserService;
@@ -50,6 +51,9 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
     @Autowired
     private PasswordEncoder passwordEncoder;
+
+    @Autowired
+    private AddressMapper addressMapper;
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -281,6 +285,23 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         User user = getById(userId);
         if (user == null) {
             throw new BusinessException("用户不存在");
+        }
+
+        // 处理用户名更新
+        if (updateUserInfoDTO.getUsername() != null && !updateUserInfoDTO.getUsername().isEmpty()) {
+            String newUsername = updateUserInfoDTO.getUsername().trim();
+            
+            // 如果新用户名与当前用户名不同，需要验证唯一性
+            if (!newUsername.equals(user.getUsername())) {
+                // 检查用户名是否已被其他用户使用
+                User existUser = getOne(new LambdaQueryWrapper<User>().eq(User::getUsername, newUsername));
+                if (existUser != null && !existUser.getId().equals(userId)) {
+                    throw new BusinessException("该用户名已被使用");
+                }
+                
+                user.setUsername(newUsername);
+                log.info("用户{}修改用户名为：{}", userId, newUsername);
+            }
         }
 
         // 更新用户信息
@@ -552,10 +573,12 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
             throw new BusinessException("用户不存在");
         }
 
-        // 不允许删除管理员
         if (user.getUserType() == 3) {
             throw new BusinessException("不允许删除管理员账号");
         }
+
+        addressMapper.delete(new LambdaQueryWrapper<com.quickerrand.entity.Address>()
+                .eq(com.quickerrand.entity.Address::getUserId, userId));
 
         baseMapper.physicalDelete(userId);
         log.info("删除用户成功，用户ID：{}", userId);
@@ -568,13 +591,15 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
             throw new BusinessException("请选择要删除的用户");
         }
 
-        // 检查是否包含管理员
         for (Long userId : ids) {
             User user = getById(userId);
             if (user != null && user.getUserType() == 3) {
                 throw new BusinessException("不允许删除管理员账号");
             }
         }
+
+        addressMapper.delete(new LambdaQueryWrapper<com.quickerrand.entity.Address>()
+                .in(com.quickerrand.entity.Address::getUserId, ids));
 
         baseMapper.batchPhysicalDelete(ids);
         log.info("批量删除用户成功，用户ID列表：{}", ids);

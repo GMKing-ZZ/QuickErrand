@@ -224,7 +224,7 @@ import {
   updateBannerStatus,
   batchDeleteBanners
 } from '@/api/banner'
-import { uploadFile } from '@/api/file'
+import { uploadBannerImage } from '@/api/file'
 import PageHeader from '@/components/PageHeader.vue'
 
 const loading = ref(false)
@@ -450,7 +450,7 @@ const handleBatchDelete = () => {
 
 const handleImageUpload = async (options) => {
   try {
-    const res = await uploadFile(options.file)
+    const res = await uploadBannerImage(options.file)
     if (res && res.data) {
       form.imageUrl = res.data
       ElMessage.success('图片上传成功')

@@ -1,17 +1,17 @@
 /*
- Navicat Premium Data Transfer
+ Navicat Premium Dump SQL
 
- Source Server         : localhost
+ Source Server         : 本地数据库
  Source Server Type    : MySQL
- Source Server Version : 80025 (8.0.25)
+ Source Server Version : 80044 (8.0.44)
  Source Host           : localhost:3306
  Source Schema         : quick_errand
 
  Target Server Type    : MySQL
- Target Server Version : 80025 (8.0.25)
+ Target Server Version : 80044 (8.0.44)
  File Encoding         : 65001
 
- Date: 13/02/2026 20:38:41
+ Date: 04/03/2026 19:46:17
 */
 
 SET NAMES utf8mb4;
@@ -37,16 +37,12 @@ CREATE TABLE `t_address`  (
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `idx_user_id`(`user_id` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 6 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '地址表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 8 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '地址表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of t_address
 -- ----------------------------
-INSERT INTO `t_address` VALUES (1, 1, '张三', '13584631251', '北京市', '北京市', '东城区', '111', 0.000000, 0.000000, 1, '2026-02-01 13:04:51', '2026-02-01 13:04:51');
-INSERT INTO `t_address` VALUES (2, 3, '李四', '16845764941', '北京市', '北京市', '东城区', '111', 0.000000, 0.000000, 1, '2026-02-01 16:55:00', '2026-02-01 16:55:00');
-INSERT INTO `t_address` VALUES (3, 3, '李四', '16845764941', '北京市', '北京市', '西城区', '新街口街道北京市西城区人民法院', 116.367410, 39.946422, 0, '2026-02-01 17:07:59', '2026-02-01 17:07:59');
-INSERT INTO `t_address` VALUES (4, 8, '小明', '17845984514', '湖北省', '武汉市', '江岸区', '一元街道武汉市人民政府(东南门)', 114.305250, 30.592760, 1, '2026-02-13 19:48:26', '2026-02-13 19:48:26');
-INSERT INTO `t_address` VALUES (5, 8, '小明', '17845984514', '湖北省', '武汉市', '武昌区', '珞珈山街道武汉大学', 114.364440, 30.536286, 0, '2026-02-13 19:49:03', '2026-02-13 19:49:03');
+INSERT INTO `t_address` VALUES (7, 15, '李超', '19216278622', '山东省', '临沂市', '兰陵县', '代村幸福小区203', 118.036402, 34.839739, 1, '2026-03-04 17:44:58', '2026-03-04 17:44:58');
 
 -- ----------------------------
 -- Table structure for t_announcement
@@ -66,7 +62,7 @@ CREATE TABLE `t_announcement`  (
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `idx_status`(`status` ASC) USING BTREE,
   INDEX `idx_publish_time`(`publish_time` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '公告表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 8 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '公告表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of t_announcement
@@ -91,14 +87,14 @@ CREATE TABLE `t_banner`  (
   INDEX `idx_status`(`status` ASC) USING BTREE,
   INDEX `idx_position`(`position` ASC) USING BTREE,
   INDEX `idx_sort_order`(`sort_order` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '轮播图表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 6 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '轮播图表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of t_banner
 -- ----------------------------
-INSERT INTO `t_banner` VALUES (1, '快速送达', 'http://localhost:8088/api/uploads/20260213/d29549b68b824ee0ad504aa0c7359f67.png', '', 1, 1, 1, '2026-02-01 15:41:20', '2026-02-13 18:22:49');
-INSERT INTO `t_banner` VALUES (2, '安全可靠', 'http://localhost:8088/api/uploads/20260213/f44354378dcf403e81b6b0b3be778546.png', '', 2, 1, 1, '2026-02-01 15:41:20', '2026-02-13 18:29:24');
-INSERT INTO `t_banner` VALUES (3, '价格透明', 'http://localhost:8088/api/uploads/20260213/b3362df062b644e6b99220afedc50e60.png', '', 3, 1, 1, '2026-02-01 15:41:20', '2026-02-13 18:29:31');
+INSERT INTO `t_banner` VALUES (1, '快速送达', 'http://localhost:8088/api/uploads/banners/20260304/b78be920604248c5a23bcdde586347f2.png', '', 1, 1, 1, '2026-02-01 15:41:20', '2026-03-04 18:30:28');
+INSERT INTO `t_banner` VALUES (2, '安全可靠', 'http://localhost:8088/api/uploads/banners/20260304/e3eb17acca0648a1a13296b9cba359cb.png', '', 2, 1, 1, '2026-02-01 15:41:20', '2026-03-04 18:30:34');
+INSERT INTO `t_banner` VALUES (3, '价格透明', 'http://localhost:8088/api/uploads/banners/20260304/f3bfd06ef1f246d3ba4c1eaed852cc8c.png', '', 3, 1, 1, '2026-02-01 15:41:20', '2026-03-04 18:30:51');
 
 -- ----------------------------
 -- Table structure for t_chat_message
@@ -120,16 +116,19 @@ CREATE TABLE `t_chat_message`  (
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `idx_order_id`(`order_id` ASC) USING BTREE,
   INDEX `idx_to_user_read`(`to_user_id` ASC, `read_status` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 6 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '聊天消息表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 103 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '聊天消息表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of t_chat_message
 -- ----------------------------
-INSERT INTO `t_chat_message` VALUES (1, 3, 3, 6, '111', 1, 1, 1770819866257, 1770819898355, '2026-02-11 22:24:26', '2026-02-11 22:24:58', 0);
-INSERT INTO `t_chat_message` VALUES (2, 3, 3, 6, '111', 1, 0, 1770902894955, NULL, '2026-02-12 21:28:15', '2026-02-12 21:28:15', 0);
-INSERT INTO `t_chat_message` VALUES (3, 5, 8, 7, '在吗', 1, 1, 1770984773454, 1770984778973, '2026-02-13 20:12:53', '2026-02-13 20:12:58', 0);
-INSERT INTO `t_chat_message` VALUES (4, 5, 7, 8, '111', 1, 1, 1770986083156, 1770986117720, '2026-02-13 20:34:43', '2026-02-13 20:35:17', 0);
-INSERT INTO `t_chat_message` VALUES (5, 5, 7, 8, '在的', 1, 1, 1770986091867, 1770986117720, '2026-02-13 20:34:52', '2026-02-13 20:35:17', 0);
+INSERT INTO `t_chat_message` VALUES (95, 26, 21, 15, '您的东西送到了', 1, 1, 1772617758681, 1772617954782, '2026-03-04 17:49:19', '2026-03-04 17:52:34', 0);
+INSERT INTO `t_chat_message` VALUES (96, 26, 21, 15, 'http://localhost:8088/api/uploads/chat/26/e56f4ebe18cb4b9eaeb90e46374758b4.png', 2, 1, 1772617890290, 1772617954782, '2026-03-04 17:51:30', '2026-03-04 17:52:34', 0);
+INSERT INTO `t_chat_message` VALUES (97, 26, 15, 21, '好的，谢谢', 1, 1, 1772617962952, 1772618093980, '2026-03-04 17:52:43', '2026-03-04 17:54:53', 0);
+INSERT INTO `t_chat_message` VALUES (98, 26, 15, 21, 'http://localhost:8088/api/uploads/chat/26/955d823fa8d5417d8055626cb4688365.png', 2, 1, 1772618044116, 1772618093980, '2026-03-04 17:54:04', '2026-03-04 17:54:53', 0);
+INSERT INTO `t_chat_message` VALUES (99, 27, 21, 15, 'http://localhost:8088/api/uploads/chat/27/69bae13cefc64133b02e2a8af7dc01d3.png', 2, 1, 1772622063154, 1772622136068, '2026-03-04 19:01:03', '2026-03-04 19:02:16', 0);
+INSERT INTO `t_chat_message` VALUES (100, 27, 21, 15, '已送达，尽快取件哈', 1, 1, 1772622076287, 1772622136068, '2026-03-04 19:01:16', '2026-03-04 19:02:16', 0);
+INSERT INTO `t_chat_message` VALUES (101, 27, 21, 15, '以防丢失', 1, 1, 1772622092831, 1772622136068, '2026-03-04 19:01:33', '2026-03-04 19:02:16', 0);
+INSERT INTO `t_chat_message` VALUES (102, 27, 15, 21, '好的谢谢', 1, 1, 1772622145437, 1772623182013, '2026-03-04 19:02:25', '2026-03-04 19:19:42', 0);
 
 -- ----------------------------
 -- Table structure for t_chat_order_rel
@@ -148,13 +147,13 @@ CREATE TABLE `t_chat_order_rel`  (
   UNIQUE INDEX `uk_order_id`(`order_id` ASC) USING BTREE,
   INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
   INDEX `idx_runner_id`(`runner_id` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '订单-聊天绑定表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 18 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '订单-聊天绑定表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of t_chat_order_rel
 -- ----------------------------
-INSERT INTO `t_chat_order_rel` VALUES (1, 3, 3, 6, '2026-02-11 21:03:51', '2026-02-11 21:03:51', 0, NULL);
-INSERT INTO `t_chat_order_rel` VALUES (2, 5, 8, 7, '2026-02-13 20:12:47', '2026-02-13 20:12:47', 0, NULL);
+INSERT INTO `t_chat_order_rel` VALUES (16, 26, 15, 21, '2026-03-04 17:48:45', '2026-03-04 17:48:45', 0, NULL);
+INSERT INTO `t_chat_order_rel` VALUES (17, 27, 15, 21, '2026-03-04 18:59:12', '2026-03-04 18:59:12', 0, NULL);
 
 -- ----------------------------
 -- Table structure for t_earnings_record
@@ -174,14 +173,14 @@ CREATE TABLE `t_earnings_record`  (
   INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
   INDEX `idx_order_id`(`order_id` ASC) USING BTREE,
   INDEX `idx_create_time`(`create_time` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '收益记录表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 21 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '收益记录表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of t_earnings_record
 -- ----------------------------
-INSERT INTO `t_earnings_record` VALUES (1, 6, NULL, 18.00, 3, 2, '提现申请，提现金额：18元', '2026-02-13 18:47:38', '2026-02-13 18:52:09');
-INSERT INTO `t_earnings_record` VALUES (2, 7, 4, 31.95, 1, 2, '订单完成，订单号：ORD20260213195026978603', '2026-02-13 19:53:19', '2026-02-13 20:09:03');
-INSERT INTO `t_earnings_record` VALUES (3, 7, NULL, 31.50, 3, 2, '提现申请，提现金额：31.5元', '2026-02-13 20:09:31', '2026-02-13 20:09:31');
+INSERT INTO `t_earnings_record` VALUES (18, 21, 26, 13.50, 1, 2, '订单完成，订单号：ORD20260304174638836116', '2026-03-04 17:55:04', '2026-03-04 18:01:56');
+INSERT INTO `t_earnings_record` VALUES (19, 21, NULL, 13.50, 3, 2, '提现申请，提现金额：13.5元', '2026-03-04 18:02:39', '2026-03-04 18:02:39');
+INSERT INTO `t_earnings_record` VALUES (20, 21, 27, 11.70, 1, 2, '订单完成，订单号：ORD20260304185836912371', '2026-03-04 19:01:42', '2026-03-04 19:07:10');
 
 -- ----------------------------
 -- Table structure for t_evaluation
@@ -196,20 +195,22 @@ CREATE TABLE `t_evaluation`  (
   `attitude_score` tinyint NOT NULL COMMENT '服务态度评分（1-5）',
   `content` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '评价内容',
   `images` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL COMMENT '评价图片（JSON数组）',
+  `tags` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL,
   `status` tinyint NOT NULL DEFAULT 0 COMMENT '状态（0正常1已删除）',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `uk_order_id`(`order_id` ASC) USING BTREE,
   INDEX `idx_runner_id`(`runner_id` ASC) USING BTREE,
-  INDEX `idx_create_time`(`create_time` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '评价表' ROW_FORMAT = Dynamic;
+  INDEX `idx_create_time`(`create_time` ASC) USING BTREE,
+  CONSTRAINT `fk_evaluation_order` FOREIGN KEY (`order_id`) REFERENCES `t_order` (`id`) ON DELETE CASCADE ON UPDATE RESTRICT
+) ENGINE = InnoDB AUTO_INCREMENT = 17 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '评价表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of t_evaluation
 -- ----------------------------
-INSERT INTO `t_evaluation` VALUES (1, 3, 3, 6, 5, 5, '不错不错', '[\"http://localhost:8088/api/uploads/20260212/8c49d3dbc578495e9cd934bf933029d1.jpg\",\"http://localhost:8088/api/uploads/20260212/cade27963c4544d5bdb14b3498e1af07.jpg\"]', 0, '2026-02-12 20:15:37', '2026-02-12 20:15:37');
-INSERT INTO `t_evaluation` VALUES (2, 4, 8, 7, 5, 5, '非常不错', '[\"http://localhost:8088/api/uploads/20260213/5148a03ccfbf4628aef21fc55e8e407c.jpg\"]', 0, '2026-02-13 19:53:53', '2026-02-13 19:53:53');
+INSERT INTO `t_evaluation` VALUES (15, 26, 15, 21, 5, 5, '很快，很不错，点赞！', '[\"http://localhost:8088/api/uploads/reviews/26/8768ae1a09ec4ee09259389f175d1326.png\"]', '[\"服务态度好\",\"配送速度快\",\"物品完好\",\"准时送达\",\"沟通及时\",\"专业可靠\"]', 0, '2026-03-04 17:56:32', '2026-03-04 17:56:32');
+INSERT INTO `t_evaluation` VALUES (16, 27, 15, 21, 5, 5, '很可靠，不错', '[\"http://localhost:8088/api/uploads/reviews/27/4e99501882d34e1b9eaebaf2a2928a6a.png\"]', '[\"服务态度好\",\"配送速度快\",\"物品完好\",\"准时送达\",\"沟通及时\",\"专业可靠\"]', 0, '2026-03-04 19:03:59', '2026-03-04 19:03:59');
 
 -- ----------------------------
 -- Table structure for t_message
@@ -229,11 +230,27 @@ CREATE TABLE `t_message`  (
   INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
   INDEX `idx_is_read`(`is_read` ASC) USING BTREE,
   INDEX `idx_create_time`(`create_time` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '消息通知表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 39 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '消息通知表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of t_message
 -- ----------------------------
+INSERT INTO `t_message` VALUES (23, 15, '订单支付成功', '您的订单 ORD20260304174638836116 已支付成功，等待跑腿员接单', 1, 26, 1, '2026-03-04 17:46:44', '2026-03-04 17:46:53');
+INSERT INTO `t_message` VALUES (24, 15, '跑腿员已接单', '您的订单 ORD20260304174638836116 已被 泡泡 接单，请耐心等待', 1, 26, 1, '2026-03-04 17:48:38', '2026-03-04 17:56:57');
+INSERT INTO `t_message` VALUES (25, 15, '新消息', '您有一条来自 泡泡 的新消息，点击查看', 3, 26, 1, '2026-03-04 17:49:19', '2026-03-04 17:56:54');
+INSERT INTO `t_message` VALUES (26, 15, '新消息', '您有一条来自 泡泡 的新消息，点击查看', 3, 26, 1, '2026-03-04 17:51:30', '2026-03-04 17:52:34');
+INSERT INTO `t_message` VALUES (27, 21, '新消息', '您有一条来自 李超 的新消息，点击查看', 3, 26, 0, '2026-03-04 17:52:43', '2026-03-04 17:52:43');
+INSERT INTO `t_message` VALUES (28, 21, '新消息', '您有一条来自 李超 的新消息，点击查看', 3, 26, 0, '2026-03-04 17:54:04', '2026-03-04 17:54:04');
+INSERT INTO `t_message` VALUES (29, 15, '订单已完成', '您的订单 ORD20260304174638836116 已完成，请对跑腿员进行评价', 1, 26, 1, '2026-03-04 17:55:04', '2026-03-04 17:56:49');
+INSERT INTO `t_message` VALUES (30, 21, '订单已完成', '您服务的订单 ORD20260304174638836116 已完成，收益 13.50 元', 1, 26, 1, '2026-03-04 17:55:04', '2026-03-04 17:57:48');
+INSERT INTO `t_message` VALUES (31, 15, '订单支付成功', '您的订单 ORD20260304185836912371 已支付成功，等待跑腿员接单', 1, 27, 0, '2026-03-04 18:58:41', '2026-03-04 18:58:41');
+INSERT INTO `t_message` VALUES (32, 15, '跑腿员已接单', '您的订单 ORD20260304185836912371 已被 泡泡 接单，请耐心等待', 1, 27, 0, '2026-03-04 18:59:08', '2026-03-04 18:59:08');
+INSERT INTO `t_message` VALUES (33, 15, '新消息', '您有一条来自 泡泡 的新消息，点击查看', 3, 27, 0, '2026-03-04 19:01:03', '2026-03-04 19:01:03');
+INSERT INTO `t_message` VALUES (34, 15, '新消息', '您有一条来自 泡泡 的新消息，点击查看', 3, 27, 0, '2026-03-04 19:01:16', '2026-03-04 19:01:16');
+INSERT INTO `t_message` VALUES (35, 15, '新消息', '您有一条来自 泡泡 的新消息，点击查看', 3, 27, 0, '2026-03-04 19:01:33', '2026-03-04 19:01:33');
+INSERT INTO `t_message` VALUES (36, 15, '订单已完成', '您的订单 ORD20260304185836912371 已完成，请对跑腿员进行评价', 1, 27, 0, '2026-03-04 19:01:42', '2026-03-04 19:01:42');
+INSERT INTO `t_message` VALUES (37, 21, '订单已完成', '您服务的订单 ORD20260304185836912371 已完成，收益 11.70 元', 1, 27, 1, '2026-03-04 19:01:42', '2026-03-04 19:19:55');
+INSERT INTO `t_message` VALUES (38, 21, '新消息', '您有一条来自 李超 的新消息，点击查看', 3, 27, 1, '2026-03-04 19:02:25', '2026-03-04 19:19:53');
 
 -- ----------------------------
 -- Table structure for t_order
@@ -263,7 +280,7 @@ CREATE TABLE `t_order`  (
   `platform_fee` decimal(10, 2) NOT NULL DEFAULT 0.00 COMMENT '平台费用',
   `runner_fee` decimal(10, 2) NOT NULL DEFAULT 0.00 COMMENT '跑腿员费用',
   `remark` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '备注',
-  `pickup_code` varchar(6) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '收货码',
+  `pickup_code` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL,
   `status` tinyint NOT NULL DEFAULT 1 COMMENT '订单状态（1待支付2待接单3服务中4已完成5已取消）',
   `payment_method` tinyint NULL DEFAULT NULL COMMENT '支付方式（1微信支付2余额支付）',
   `pay_time` datetime NULL DEFAULT NULL COMMENT '支付时间',
@@ -280,15 +297,13 @@ CREATE TABLE `t_order`  (
   INDEX `idx_runner_id`(`runner_id` ASC) USING BTREE,
   INDEX `idx_status`(`status` ASC) USING BTREE,
   INDEX `idx_create_time`(`create_time` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 6 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '订单表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 28 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '订单表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of t_order
 -- ----------------------------
-INSERT INTO `t_order` VALUES (2, 'ORD20260202160635304082', 3, NULL, 1, NULL, NULL, '北京市北京市东城区永定门外街道北京市东城区第一人民医院', 116.412071, 39.861498, '北京市北京市西城区新街口街道北京市西城区人民法院', NULL, NULL, 116.367410, 39.946422, 10182, '测试', '[\"http://tmp/6jOlN5dERJOF3fe7d1023f1720fe6db6c91eb3578131.jpg\",\"http://tmp/5KTTeKd1kDER35d4c956d317a52611538a4d0b3c7bb4.jpg\"]', NULL, 50.00, 5.00, 45.00, '测试', '271289', 5, NULL, '2026-02-02 16:06:35', NULL, NULL, NULL, '2026-02-02 19:43:31', '用户取消', '2026-02-02 16:06:35', '2026-02-02 16:06:35');
-INSERT INTO `t_order` VALUES (3, 'ORD20260202181104054954', 3, 6, 2, '王五', '18765481354', '北京市北京市东城区安定门街道交道口北头条小区', 116.415224, 39.941779, '北京市北京市西城区新街口街道北京市西城区人民法院', '李四', '16845764941', 116.367410, 39.946422, 4108, '123456', '[\"http://tmp/wZASNPocfQVr3fe7d1023f1720fe6db6c91eb3578131.jpg\",\"http://tmp/CtsbjyXQJR7C35d4c956d317a52611538a4d0b3c7bb4.jpg\"]', NULL, 20.00, 2.00, 18.00, '1231456', '642796', 4, 1, '2026-02-02 18:56:24', '2026-02-03 18:56:50', NULL, '2026-02-11 23:14:09', NULL, NULL, '2026-02-02 18:11:05', '2026-02-03 14:54:08');
-INSERT INTO `t_order` VALUES (4, 'ORD20260213195026978603', 8, 7, 1, '王五', '19574631524', '湖北省武汉市江岸区一元街道武汉市人民政府(东南门)', 114.305250, 30.592760, '湖北省武汉市武昌区珞珈山街道武汉大学', '小明', '17845984514', 114.364440, 30.536286, 8458, '', '[\"http://tmp/47mQj5Qt5ITR35d4c956d317a52611538a4d0b3c7bb4.jpg\"]', NULL, 35.50, 3.55, 31.95, '', '283178', 4, 1, '2026-02-13 19:50:35', '2026-02-13 19:52:42', NULL, '2026-02-13 19:53:19', NULL, NULL, '2026-02-13 19:50:27', '2026-02-13 19:50:27');
-INSERT INTO `t_order` VALUES (5, 'ORD20260213201201858417', 8, 7, 2, '王五', '19574631524', '湖北省武汉市江岸区一元街道江城明珠豪生大酒店', 114.304080, 30.590827, '湖北省武汉市武昌区珞珈山街道武汉大学', '小明', '17845984514', 114.364440, 30.536286, 8377, '', NULL, NULL, 21.75, 2.18, 19.57, '', '521604', 3, 1, '2026-02-13 20:12:05', '2026-02-13 20:12:30', NULL, NULL, NULL, NULL, '2026-02-13 20:12:02', '2026-02-13 20:12:02');
+INSERT INTO `t_order` VALUES (26, 'ORD20260304174638836116', 15, 21, 1, '丽华', '19276789344', '山东省临沂市兰陵县卞庄街道兰陵县监察委员会兰陵县人民政府', 118.070720, 34.857290, '山东省临沂市兰陵县代村幸福小区203', '李超', '19216278622', 118.036402, 34.839739, 3689, '水果', '[\"http://tmp/1wNZ99Tx3XKv24f161abce41b1d2515ab8ece4a03a65.png\"]', NULL, 15.00, 1.50, 13.50, '无', NULL, 4, 1, '2026-03-04 17:46:44', '2026-03-04 17:48:38', NULL, '2026-03-04 17:55:04', NULL, NULL, '2026-03-04 17:46:38', '2026-03-04 17:46:38');
+INSERT INTO `t_order` VALUES (27, 'ORD20260304185836912371', 15, 21, 3, '李华', '19287656783', '山东省临沂市兰陵县卞庄街道开元乐家购物广场兰陵文化公园', 118.069446, 34.855302, '山东省临沂市兰陵县代村幸福小区203', '李超', '19216278622', 118.036402, 34.839739, 3476, '书', '[\"http://localhost:8088/api/uploads/order-items/pending/20260304/b5b7e07929e846dbaebfbb64fb60128d.png\"]', NULL, 13.00, 1.30, 11.70, '没有', NULL, 4, 1, '2026-03-04 18:58:41', '2026-03-04 18:59:08', NULL, '2026-03-04 19:01:42', NULL, NULL, '2026-03-04 18:58:37', '2026-03-04 18:58:37');
 
 -- ----------------------------
 -- Table structure for t_order_type
@@ -306,7 +321,7 @@ CREATE TABLE `t_order_type`  (
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `idx_sort_order`(`sort_order` ASC) USING BTREE,
   INDEX `idx_status`(`status` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 7 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '订单类型表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 8 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '订单类型表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of t_order_type
@@ -342,13 +357,12 @@ CREATE TABLE `t_runner_info`  (
   UNIQUE INDEX `uk_user_id`(`user_id` ASC) USING BTREE,
   INDEX `idx_cert_status`(`cert_status` ASC) USING BTREE,
   INDEX `idx_credit_level`(`credit_level` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '跑腿员信息表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 8 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '跑腿员信息表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of t_runner_info
 -- ----------------------------
-INSERT INTO `t_runner_info` VALUES (2, 6, '赵四', '512412198907152451', 'http://localhost:8088/api/uploads/20260203/0d0c7a78c159469d9a7624c9918515cb.jpg', 'http://localhost:8088/api/uploads/20260203/f1556c9aa1964770ad0bb4b06ce41e4d.jpg', 2, '2026-02-03 18:52:40', '', 1, 1, 100.00, NULL, 5000, '2026-02-03 16:56:31', '2026-02-03 16:57:41');
-INSERT INTO `t_runner_info` VALUES (3, 7, '李华', '423212199907152351', 'http://localhost:8088/api/uploads/20260213/bec4e08f8d0d4ba9a6ac5aa534d7789f.jpg', 'http://localhost:8088/api/uploads/20260213/83786acdb991410eadc310bbbd6e03ae.jpg', 2, '2026-02-13 19:52:09', '', 1, 1, 100.00, NULL, 5000, '2026-02-13 19:51:47', '2026-02-13 19:51:47');
+INSERT INTO `t_runner_info` VALUES (5, 21, '泡泡', '371424199009106413', 'http://localhost:8088/api/uploads/runner-auth/paopao/d6a344ccd1e94a239bbbe214465707ea.png', 'http://localhost:8088/api/uploads/runner-auth/paopao/7a0ab7acc90944f4a6c40a800a0e5730.png', 2, NULL, '', 1, 1, 100.00, '08:00-22:00', 10000, '2026-03-04 19:31:30', '2026-03-03 13:48:55');
 
 -- ----------------------------
 -- Table structure for t_user
@@ -370,24 +384,20 @@ CREATE TABLE `t_user`  (
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `is_deleted` tinyint NOT NULL DEFAULT 0 COMMENT '是否删除（0否1是）',
+  `pickup_code_enabled` int NULL DEFAULT 1,
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `uk_openid`(`openid` ASC) USING BTREE,
   UNIQUE INDEX `uk_phone`(`phone` ASC) USING BTREE,
   INDEX `idx_user_type`(`user_type` ASC) USING BTREE,
   INDEX `idx_status`(`status` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 9 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '用户表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 57 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '用户表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of t_user
 -- ----------------------------
-INSERT INTO `t_user` VALUES (1, NULL, '13800000000', 'admin', '$2a$10$qNuRrSQ/LdAMomgq7Jidieske6aOwO4hYQDYxA3g6kqkXtXblgFua', '系统管理员', 'http://localhost:8088/api/uploads/20260201/fbc3823364924709ace6789ee4c31e24.jpg', 0, NULL, 3, 1, 0.00, '2026-01-29 22:52:48', '2026-01-29 23:04:29', 0);
-INSERT INTO `t_user` VALUES (2, 'mock_openid_1769858746230', NULL, 'wx_58746230', NULL, '微信用户1769858746297', NULL, 0, NULL, 1, 1, 0.00, '2026-01-31 19:25:46', '2026-01-31 19:25:46', 0);
-INSERT INTO `t_user` VALUES (3, NULL, '15476547412', 'user5103016835', '$2a$10$/k5OOlmifGmpHwNUfgFvF.AQfihCqQBZSmIweZsWtZAZrjaJjluyK', '李四', NULL, 0, NULL, 1, 1, 55.00, '2026-02-01 15:17:48', '2026-02-13 20:38:19', 0);
-INSERT INTO `t_user` VALUES (4, NULL, '18645124151', 'user1241517280', '$2a$10$WKrbGVORU6zHE29U1xgq8uZvUsgXhu.h9QTdsfBfmYWLHeedFVMhW', '用户4151', NULL, 0, NULL, 1, 1, 0.00, '2026-02-01 15:31:33', '2026-02-01 15:31:33', 0);
-INSERT INTO `t_user` VALUES (5, NULL, '19574631524', 'user6315247298', '$2a$10$vnEFaQD9MzN3aDcBs4XhveHSn8jSPqXjYkRiUDF8GvS53AFbE40gy', '王五', NULL, 0, NULL, 1, 1, 0.00, '2026-02-01 15:33:09', '2026-02-01 15:33:09', 0);
-INSERT INTO `t_user` VALUES (6, NULL, '18354785654', 'user6348923753', '$2a$10$5wbo9WA9JnQSLlaytBvh5e37KdFk1XfVUcoPJvC2/qURqckpS6AZW', '赵四', NULL, 0, NULL, 2, 1, 0.00, '2026-02-02 20:08:41', '2026-02-13 20:38:11', 0);
-INSERT INTO `t_user` VALUES (7, NULL, '18744454121', 'lihua', '$2a$10$QdMTLovD4BubZSohhnc2deNurOlrWNCVSvEhBigF3.H1sfkuBZR2O', '李华', 'http://localhost:8088/api/uploads/20260213/08d3fd4d303047568199155f0f842c6a.jpg', 1, NULL, 2, 1, 0.00, '2026-02-13 19:44:05', '2026-02-13 19:44:05', 0);
-INSERT INTO `t_user` VALUES (8, NULL, '17845984514', 'xiaoming', '$2a$10$G4p.jPhIIuNsXjYfItwCzOa123oJ1N4I4SSXtuPPb8jNO6WXnBKcW', '小明', 'http://localhost:8088/api/uploads/20260213/2562ac89fe30419d9368a6245675232a.jpg', 1, NULL, 1, 1, 0.00, '2026-02-13 19:46:41', '2026-02-13 19:46:41', 0);
+INSERT INTO `t_user` VALUES (1, NULL, '13800000000', 'admin', '$2a$10$qNuRrSQ/LdAMomgq7Jidieske6aOwO4hYQDYxA3g6kqkXtXblgFua', '系统管理员', 'http://localhost:8088/api/uploads/common/20260304/bfb453e6d1404b7784e544867d1d473e.png', 0, NULL, 3, 1, 0.00, '2026-01-29 22:52:48', '2026-01-29 23:04:29', 0, 1);
+INSERT INTO `t_user` VALUES (15, NULL, '19216278622', 'mincer233', '$2a$10$wpbA3BSjYTfdu0n.7XnWROfOAMkS0St2.g992ISisWq4tm4DF01Ou', '李超', 'http://localhost:8088/api/uploads/avatars/user/a889ad6476704a459985fea9f5f2e874.jpg', 1, '2026-03-04', 1, 1, 11.00, '2026-02-28 14:32:00', '2026-02-28 14:32:00', 0, 0);
+INSERT INTO `t_user` VALUES (21, NULL, '18751189111', 'paopao', '$2a$10$fPxq3TkLH37l87Br0HShe.E19S4c6HoW8HnYrmDdzPOp3oYtzqVqG', '泡泡', 'http://localhost:8088/api/uploads/avatars/user/2dece4d455214e198418bef983f6cf47.png', 1, '2004-03-07', 2, 1, 0.00, '2026-03-03 13:47:41', '2026-03-03 13:47:41', 0, 1);
 
 -- ----------------------------
 -- Table structure for t_withdrawal_record
@@ -411,12 +421,11 @@ CREATE TABLE `t_withdrawal_record`  (
   INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
   INDEX `idx_status`(`status` ASC) USING BTREE,
   INDEX `idx_create_time`(`create_time` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '提现记录表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 7 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '提现记录表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of t_withdrawal_record
 -- ----------------------------
-INSERT INTO `t_withdrawal_record` VALUES (1, 6, 18.00, 0.18, 17.82, 2, 'x3286352667', 4, '2026-02-13 19:21:16', '2026-02-13 19:21:21', NULL, '2026-02-13 18:47:38', '2026-02-13 18:47:38');
-INSERT INTO `t_withdrawal_record` VALUES (2, 7, 31.50, 0.32, 31.18, 2, '18744454121', 4, '2026-02-13 20:09:45', '2026-02-13 20:09:48', NULL, '2026-02-13 20:09:31', '2026-02-13 20:09:31');
+INSERT INTO `t_withdrawal_record` VALUES (6, 21, 13.50, 0.14, 13.36, 2, 'mincer233', 4, '2026-03-04 18:02:47', '2026-03-04 18:02:52', NULL, '2026-03-04 18:02:39', '2026-03-04 18:02:39');
 
 SET FOREIGN_KEY_CHECKS = 1;

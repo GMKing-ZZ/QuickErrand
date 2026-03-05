@@ -104,9 +104,9 @@
       </view>
 
       <!-- 操作按钮 -->
-      <view v-if="authInfo.certStatus === 3" class="action-section">
+      <view v-if="authInfo.certStatus === 2 || authInfo.certStatus === 3" class="action-section">
         <button class="reapply-btn" @click="goToApply">
-          <text class="btn-text">重新申请</text>
+          <text class="btn-text">{{ authInfo.certStatus === 2 ? '重新认证' : '重新申请' }}</text>
         </button>
       </view>
     </view>
@@ -239,7 +239,7 @@ export default {
 
     goToApply() {
       uni.navigateTo({
-        url: '/pages/runner/auth-apply'
+        url: '/pages/runner/auth-apply?reapply=true'
       })
     }
   }

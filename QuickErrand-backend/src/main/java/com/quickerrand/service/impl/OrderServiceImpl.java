@@ -15,10 +15,14 @@ import com.quickerrand.entity.Order;
 import com.quickerrand.entity.OrderType;
 import com.quickerrand.entity.User;
 import com.quickerrand.entity.EarningsRecord;
+import com.quickerrand.entity.ChatMessage;
+import com.quickerrand.entity.ChatOrderRel;
 import com.quickerrand.exception.BusinessException;
 import com.quickerrand.mapper.EvaluationMapper;
 import com.quickerrand.mapper.OrderMapper;
 import com.quickerrand.mapper.EarningsRecordMapper;
+import com.quickerrand.mapper.ChatMessageMapper;
+import com.quickerrand.mapper.ChatOrderRelMapper;
 import com.quickerrand.service.OrderService;
 import com.quickerrand.service.OrderTypeService;
 import com.quickerrand.service.UserService;
@@ -72,6 +76,12 @@ public class OrderServiceImpl extends ServiceImpl<OrderMapper, Order> implements
 
     @Autowired
     private MessageService messageService;
+
+    @Autowired
+    private ChatMessageMapper chatMessageMapper;
+
+    @Autowired
+    private ChatOrderRelMapper chatOrderRelMapper;
 
     @Override
     public BigDecimal calculateFee(CalculateFeeDTO calculateFeeDTO) {
@@ -1122,7 +1132,13 @@ public class OrderServiceImpl extends ServiceImpl<OrderMapper, Order> implements
         if (order == null) {
             throw new BusinessException("订单不存在");
         }
-        
+
+        chatMessageMapper.delete(new LambdaQueryWrapper<ChatMessage>()
+                .eq(ChatMessage::getOrderId, orderId));
+
+        chatOrderRelMapper.delete(new LambdaQueryWrapper<ChatOrderRel>()
+                .eq(ChatOrderRel::getOrderId, orderId));
+
         removeById(orderId);
         log.info("管理员删除订单，订单ID：{}", orderId);
     }
@@ -1133,7 +1149,13 @@ public class OrderServiceImpl extends ServiceImpl<OrderMapper, Order> implements
         if (orderIds == null || orderIds.isEmpty()) {
             throw new BusinessException("订单ID列表不能为空");
         }
-        
+
+        chatMessageMapper.delete(new LambdaQueryWrapper<ChatMessage>()
+                .in(ChatMessage::getOrderId, orderIds));
+
+        chatOrderRelMapper.delete(new LambdaQueryWrapper<ChatOrderRel>()
+                .in(ChatOrderRel::getOrderId, orderIds));
+
         removeByIds(orderIds);
         log.info("管理员批量删除订单，订单ID列表：{}", orderIds);
     }

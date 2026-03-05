@@ -91,28 +91,34 @@ public class ChatController {
 
     @ApiOperation("上传聊天图片")
     @PostMapping("/upload")
-    public Result<String> uploadImage(@RequestParam("file") MultipartFile file) {
+    public Result<String> uploadImage(
+            @RequestParam("file") MultipartFile file,
+            @RequestParam("orderId") Long orderId) {
         try {
             if (file.isEmpty()) {
                 return Result.error("文件不能为空");
             }
 
-            File uploadDir = new File(uploadPath);
-            if (!uploadDir.exists()) {
-                uploadDir.mkdirs();
+            String originalFilename = file.getOriginalFilename();
+            String suffix = originalFilename != null && originalFilename.contains(".") 
+                    ? originalFilename.substring(originalFilename.lastIndexOf(".")) 
+                    : ".jpg";
+            String fileName = UUID.randomUUID().toString().replace("-", "") + suffix;
+
+            String relativePath = "chat/" + orderId + "/" + fileName;
+            File destFile = new File(uploadPath + "/" + relativePath);
+            File parentDir = destFile.getParentFile();
+            if (!parentDir.exists()) {
+                parentDir.mkdirs();
             }
 
-            String originalFilename = file.getOriginalFilename();
-            String suffix = originalFilename != null ? originalFilename.substring(originalFilename.lastIndexOf(".")) : ".jpg";
-            String fileName = UUID.randomUUID().toString() + suffix;
+            file.transferTo(destFile);
 
-            File dest = new File(uploadDir, fileName);
-            file.transferTo(dest);
-
-            String imageUrl = baseUrl + "/uploads/" + fileName;
+            String imageUrl = baseUrl + "/uploads/" + relativePath;
+            log.info("聊天图片上传成功，订单ID: {}, 文件路径: {}", orderId, imageUrl);
             return Result.success(imageUrl);
         } catch (IOException e) {
-            log.error("上传图片失败", e);
+            log.error("上传聊天图片失败", e);
             return Result.error("上传失败，请稍后重试");
         }
     }

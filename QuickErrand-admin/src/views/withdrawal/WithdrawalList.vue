@@ -81,7 +81,7 @@
         <el-table-column prop="auditTime" label="审核时间" width="180" sortable align="center" />
         <el-table-column prop="transferTime" label="转账时间" width="180" sortable align="center" />
         <el-table-column prop="rejectReason" label="驳回原因" show-overflow-tooltip align="center" />
-        <el-table-column label="操作" width="180" fixed="right" align="center">
+        <el-table-column label="操作" width="220" fixed="right" align="center">
           <template #default="{ row }">
             <div class="action-buttons">
               <el-button
@@ -94,7 +94,7 @@
               <el-button
                 v-if="row.status === 1"
                 type="text"
-                style="color: #ff4d4f;"
+                class="delete-btn"
                 @click="openRejectDialog(row)"
               >
                 驳回
@@ -106,11 +106,26 @@
               >
                 标记已到账
               </el-button>
-              <span v-if="row.status === 3 || row.status === 4" style="color: #999;">无操作</span>
+              <el-button
+                type="text"
+                class="delete-btn"
+                @click="handleSingleDelete(row)"
+              >
+                删除
+              </el-button>
             </div>
           </template>
         </el-table-column>
       </el-table>
+
+      <div class="table-footer" v-if="selectedRows.length > 0">
+        <div class="table-footer-left">
+          已选择 {{ selectedRows.length }} 项
+        </div>
+        <div class="table-footer-right">
+          <el-button class="batch-delete-btn" @click="handleBatchDelete">批量删除</el-button>
+        </div>
+      </div>
 
       <!-- 分页 -->
       <div class="pagination-wrapper">
@@ -157,7 +172,9 @@ import { Setting, Wallet } from '@element-plus/icons-vue'
 import {
   getWithdrawalList,
   auditWithdrawal,
-  markWithdrawalTransferred
+  markWithdrawalTransferred,
+  deleteWithdrawalById,
+  deleteWithdrawalBatch
 } from '@/api/withdrawal'
 import PageHeader from '@/components/PageHeader.vue'
 
@@ -315,6 +332,58 @@ const handleMarkTransferred = (row) => {
     }
   }).catch(() => {})
 }
+
+const doDelete = async (ids) => {
+  if (!ids || ids.length === 0) return
+  try {
+    if (ids.length === 1) {
+      await deleteWithdrawalById(ids[0])
+      ElMessage.success('删除成功')
+    } else {
+      const res = await deleteWithdrawalBatch(ids)
+      const deleted = res?.data ?? 0
+      ElMessage.success(`批量删除成功，共删除 ${deleted} 条记录`)
+    }
+    loadData()
+  } catch (error) {
+    console.error('删除失败:', error)
+    ElMessage.error('删除失败')
+  }
+}
+
+const handleSingleDelete = (row) => {
+  ElMessageBox.confirm(
+    `确定要删除该提现记录吗？金额：¥${row.amount}`,
+    '删除确认',
+    {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      type: 'warning'
+    }
+  ).then(() => {
+    doDelete([row.id])
+  }).catch(() => {})
+}
+
+const handleBatchDelete = () => {
+  if (selectedRows.value.length === 0) {
+    ElMessage.warning('请至少选择一条记录')
+    return
+  }
+
+  const ids = selectedRows.value.map(row => row.id)
+  ElMessageBox.confirm(
+    `确定要删除选中的 ${ids.length} 条提现记录吗？此操作不可恢复。`,
+    '批量删除确认',
+    {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      type: 'warning'
+    }
+  ).then(() => {
+    doDelete(ids)
+  }).catch(() => {})
+}
 </script>
 
 <style scoped>
@@ -323,6 +392,26 @@ const handleMarkTransferred = (row) => {
   justify-content: center;
   align-items: center;
   gap: 8px;
+}
+
+.action-buttons .delete-btn {
+  color: var(--qe-danger);
+}
+
+.action-buttons .delete-btn:hover {
+  color: var(--qe-danger-dark);
+}
+
+.batch-delete-btn {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+  border: none !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.25) !important;
+}
+
+.batch-delete-btn:hover {
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35) !important;
+  transform: translateY(-1px);
 }
 
 .form-dialog :deep(.el-dialog) {

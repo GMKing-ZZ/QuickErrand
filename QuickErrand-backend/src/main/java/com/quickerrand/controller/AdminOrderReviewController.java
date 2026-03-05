@@ -11,6 +11,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+import java.util.Map;
+
 /**
  * 管理员评价管理控制器
  *
@@ -62,6 +65,18 @@ public class AdminOrderReviewController {
     public Result<Void> deleteReview(@PathVariable Long id) {
         orderReviewService.removeById(id);
         log.info("删除评价成功，id={}", id);
+        return Result.success();
+    }
+
+    @ApiOperation("批量删除评价")
+    @DeleteMapping("/batch")
+    public Result<Void> batchDeleteReviews(@RequestBody Map<String, List<Long>> requestBody) {
+        List<Long> ids = requestBody.get("ids");
+        if (ids == null || ids.isEmpty()) {
+            return Result.error("请选择要删除的评价");
+        }
+        orderReviewService.removeByIds(ids);
+        log.info("批量删除评价成功，ids={}", ids);
         return Result.success();
     }
 }

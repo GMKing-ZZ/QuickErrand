@@ -55,4 +55,19 @@ public interface WithdrawalService {
      * @param id 提现记录ID
      */
     void markWithdrawalTransferred(Long id);
+
+    /**
+     * 删除提现记录
+     *
+     * @param ids 提现记录ID列表
+     * @return 删除数量
+     */
+    int deleteWithdrawalRecords(List<Long> ids);
+
+    /**
+     * 删除单条提现记录
+     *
+     * @param id 提现记录ID
+     */
+    void deleteWithdrawalRecord(Long id);
 }

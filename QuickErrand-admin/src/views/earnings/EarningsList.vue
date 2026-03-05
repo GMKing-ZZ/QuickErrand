@@ -95,19 +95,37 @@
         </el-table-column>
         <el-table-column prop="createTime" label="创建时间" width="180" sortable align="center" />
         <el-table-column prop="remark" label="备注" show-overflow-tooltip align="center" />
-        <el-table-column label="操作" width="140" fixed="right" align="center">
+        <el-table-column label="操作" width="180" fixed="right" align="center">
           <template #default="{ row }">
-            <el-button
-              v-if="row.status === 1"
-              type="text"
-              @click="handleSingleSettle(row)"
-            >
-              手动结算
-            </el-button>
-            <span v-else style="color: #999;">已结算</span>
+            <div class="action-buttons">
+              <el-tag
+                :type="row.status === 1 ? 'warning' : 'success'"
+                size="small"
+                :class="{ 'clickable': row.status === 1 }"
+                @click="row.status === 1 && handleSingleSettle(row)"
+              >
+                {{ row.status === 1 ? '手动结算' : '已结算' }}
+              </el-tag>
+              <el-button
+                type="text"
+                class="delete-btn"
+                @click="handleSingleDelete(row)"
+              >
+                删除
+              </el-button>
+            </div>
           </template>
         </el-table-column>
       </el-table>
+
+      <div class="table-footer" v-if="selectedRows.length > 0">
+        <div class="table-footer-left">
+          已选择 {{ selectedRows.length }} 项
+        </div>
+        <div class="table-footer-right">
+          <el-button class="batch-delete-btn" @click="handleBatchDelete">批量删除</el-button>
+        </div>
+      </div>
 
       <!-- 分页 -->
       <div class="pagination-wrapper">
@@ -129,7 +147,7 @@
 import { ref, reactive, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Setting, TrendCharts } from '@element-plus/icons-vue'
-import { getEarningsList, settleEarnings } from '@/api/earnings'
+import { getEarningsList, settleEarnings, deleteEarningsById, deleteEarningsBatch } from '@/api/earnings'
 import PageHeader from '@/components/PageHeader.vue'
 
 const loading = ref(false)
@@ -220,6 +238,10 @@ const doSettle = async (ids) => {
 }
 
 const handleSingleSettle = (row) => {
+  if (row.status === 2) {
+    ElMessage.info('该记录已结算')
+    return
+  }
   ElMessageBox.confirm(
     `确定要手动结算该收益记录吗？金额：¥${row.amount}`,
     '提示',
@@ -259,6 +281,58 @@ const handleBatchSettle = () => {
     doSettle(pendingIds)
   }).catch(() => {})
 }
+
+const doDelete = async (ids) => {
+  if (!ids || ids.length === 0) return
+  try {
+    if (ids.length === 1) {
+      await deleteEarningsById(ids[0])
+      ElMessage.success('删除成功')
+    } else {
+      const res = await deleteEarningsBatch(ids)
+      const deleted = res?.data ?? 0
+      ElMessage.success(`批量删除成功，共删除 ${deleted} 条记录`)
+    }
+    loadData()
+  } catch (error) {
+    console.error('删除失败:', error)
+    ElMessage.error('删除失败')
+  }
+}
+
+const handleSingleDelete = (row) => {
+  ElMessageBox.confirm(
+    `确定要删除该收益记录吗？金额：¥${row.amount}`,
+    '删除确认',
+    {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      type: 'warning'
+    }
+  ).then(() => {
+    doDelete([row.id])
+  }).catch(() => {})
+}
+
+const handleBatchDelete = () => {
+  if (selectedRows.value.length === 0) {
+    ElMessage.warning('请至少选择一条记录')
+    return
+  }
+
+  const ids = selectedRows.value.map(row => row.id)
+  ElMessageBox.confirm(
+    `确定要删除选中的 ${ids.length} 条收益记录吗？此操作不可恢复。`,
+    '批量删除确认',
+    {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      type: 'warning'
+    }
+  ).then(() => {
+    doDelete(ids)
+  }).catch(() => {})
+}
 </script>
 
 <style scoped>
@@ -267,6 +341,35 @@ const handleBatchSettle = () => {
   justify-content: center;
   align-items: center;
   gap: 8px;
+}
+
+.action-buttons .clickable {
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.action-buttons .clickable:hover {
+  opacity: 0.8;
+}
+
+.action-buttons .delete-btn {
+  color: var(--qe-danger);
+}
+
+.action-buttons .delete-btn:hover {
+  color: var(--qe-danger-dark);
+}
+
+.batch-delete-btn {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+  border: none !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.25) !important;
+}
+
+.batch-delete-btn:hover {
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35) !important;
+  transform: translateY(-1px);
 }
 </style>
 

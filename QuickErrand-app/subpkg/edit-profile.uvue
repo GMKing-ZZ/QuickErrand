@@ -40,6 +40,21 @@
     <!-- 表单内容 -->
     <view class="form-content">
       <view class="form-group">
+        <!-- 用户名 -->
+        <view class="form-item">
+          <view class="form-label-wrapper">
+            <text class="form-label-icon">🔖</text>
+            <text class="form-label">用户名</text>
+          </view>
+          <input
+            class="form-input"
+            v-model="formData.username"
+            placeholder="请输入用户名"
+            placeholder-style="color: #9ca3af"
+            maxlength="20"
+          />
+        </view>
+
         <!-- 昵称 -->
         <view class="form-item">
           <view class="form-label-wrapper">
@@ -152,11 +167,13 @@
 import { getUserInfo, updateUserInfo as updateUserInfoApi, sendCode } from '@/common/api/user.uts'
 import { upload } from '@/common/utils/request.uts'
 import { updateUserInfo as updateUserInfoStore } from '@/store/user.uts'
+import { userState } from '@/store/user.uts'
 
 export default {
   data() {
     return {
       formData: {
+        username: '',
         nickname: '',
         avatar: '',
         gender: 0,
@@ -191,6 +208,7 @@ export default {
       try {
         const res = await getUserInfo()
         this.formData = {
+          username: res.username || '',
           nickname: res.nickname || '',
           avatar: res.avatar || '',
           gender: res.gender || 0,
@@ -229,7 +247,9 @@ export default {
           })
 
           try {
-            const uploadRes = await upload('/file/upload', tempFilePath)
+            const userInfo: any = userState.userInfo
+            const username = userInfo?.username || 'user'
+            const uploadRes = await upload('/file/upload/avatar', tempFilePath, { username })
             this.formData.avatar = uploadRes
             uni.hideLoading()
             uni.showToast({
@@ -310,9 +330,22 @@ export default {
         return
       }
 
+      // 验证用户名格式
+      if (this.formData.username && this.formData.username.trim() !== '') {
+        const usernameRegex = /^[a-zA-Z0-9_]{4,20}$/
+        if (!usernameRegex.test(this.formData.username.trim())) {
+          uni.showToast({
+            title: '用户名需4-20位字母、数字或下划线',
+            icon: 'none'
+          })
+          return
+        }
+      }
+
       this.loading = true
       try {
         const updateData: any = {
+          username: this.formData.username,
           nickname: this.formData.nickname,
           avatar: this.formData.avatar,
           gender: this.formData.gender,

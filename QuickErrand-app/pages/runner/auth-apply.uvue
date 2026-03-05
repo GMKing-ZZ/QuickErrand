@@ -10,7 +10,7 @@
       <view class="back-btn" @click="goBack">
         <text class="back-icon">‹</text>
       </view>
-      <text class="nav-title">跑腿员认证申请</text>
+      <text class="nav-title">{{ isReapply ? '重新认证申请' : '跑腿员认证申请' }}</text>
       <view class="placeholder"></view>
     </view>
 
@@ -18,11 +18,12 @@
     <view class="tips-section">
       <text class="tips-icon">ℹ️</text>
       <view class="tips-content">
-        <text class="tips-title">认证说明</text>
+        <text class="tips-title">{{ isReapply ? '重新认证说明' : '认证说明' }}</text>
         <text class="tips-text">1. 请确保提供的信息真实有效</text>
         <text class="tips-text">2. 身份证照片需清晰可见</text>
         <text class="tips-text">3. 提交后等待管理员审核，审核通过后即可接单</text>
-        <text class="tips-text">4. 未通过认证的跑腿员无法接单</text>
+        <text class="tips-text" v-if="isReapply">4. 请检查并修改有误的信息后重新提交</text>
+        <text class="tips-text" v-else>4. 未通过认证的跑腿员无法接单</text>
       </view>
     </view>
 
@@ -96,14 +97,14 @@
     <!-- 提交按钮 -->
     <view class="submit-section">
       <button class="submit-btn" @click="handleSubmit" :loading="submitting">
-        <text class="btn-text">提交申请</text>
+        <text class="btn-text">{{ isReapply ? '重新提交申请' : '提交申请' }}</text>
       </button>
     </view>
   </view>
 </template>
 
 <script>
-import { applyRunnerAuth } from '@/common/api/runner.uts'
+import { applyRunnerAuth, getRunnerAuthInfo } from '@/common/api/runner.uts'
 import { userState } from '@/store/user.uts'
 import { upload } from '@/common/utils/request.uts'
 
@@ -116,10 +117,35 @@ export default {
         idCardFront: '',
         idCardBack: ''
       },
-      submitting: false
+      submitting: false,
+      isReapply: false
+    }
+  },
+  onLoad(options: any) {
+    if (options.reapply === 'true') {
+      this.isReapply = true
+      this.loadExistingAuthInfo()
     }
   },
   methods: {
+    async loadExistingAuthInfo() {
+      try {
+        uni.showLoading({ title: '加载中...' })
+        const authInfo = await getRunnerAuthInfo()
+        if (authInfo) {
+          this.formData.realName = authInfo.realName || ''
+          this.formData.idCardFront = authInfo.idCardFront || ''
+          this.formData.idCardBack = authInfo.idCardBack || ''
+          if (authInfo.idCard && !authInfo.idCard.includes('*')) {
+            this.formData.idCard = authInfo.idCard
+          }
+        }
+        uni.hideLoading()
+      } catch (error) {
+        uni.hideLoading()
+        console.error('加载已有认证信息失败:', error)
+      }
+    },
     goBack() {
       uni.navigateBack()
     },
@@ -155,8 +181,9 @@ export default {
           })
 
           try {
-            const uploadRes = await upload('/file/upload', tempFilePath)
-            // 后端返回的是可访问的图片URL，直接保存到表单
+            const info: any = userState.userInfo
+            const username = info?.username || 'user'
+            const uploadRes = await upload('/file/upload/runner-auth', tempFilePath, { username })
             this.formData.idCardFront = uploadRes
             uni.hideLoading()
             uni.showToast({
@@ -190,8 +217,9 @@ export default {
           })
 
           try {
-            const uploadRes = await upload('/file/upload', tempFilePath)
-            // 后端返回的是可访问的图片URL，直接保存到表单
+            const info: any = userState.userInfo
+            const username = info?.username || 'user'
+            const uploadRes = await upload('/file/upload/runner-auth', tempFilePath, { username })
             this.formData.idCardBack = uploadRes
             uni.hideLoading()
             uni.showToast({

@@ -246,6 +246,45 @@ public class WithdrawalServiceImpl implements WithdrawalService {
         log.info("管理员标记提现已到账，id={}", id);
     }
 
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public int deleteWithdrawalRecords(List<Long> ids) {
+        if (ids == null || ids.isEmpty()) {
+            return 0;
+        }
+
+        for (Long id : ids) {
+            WithdrawalRecord record = withdrawalRecordMapper.selectById(id);
+            if (record != null) {
+                earningsRecordMapper.delete(new LambdaQueryWrapper<EarningsRecord>()
+                        .eq(EarningsRecord::getUserId, record.getUserId())
+                        .eq(EarningsRecord::getType, 3)
+                        .eq(EarningsRecord::getAmount, record.getAmount())
+                        .likeRight(EarningsRecord::getCreateTime, record.getCreateTime().toLocalDate().toString()));
+            }
+        }
+
+        int deleted = withdrawalRecordMapper.deleteBatchIds(ids);
+        log.info("管理员批量删除提现记录，ids={}，删除数量={}", ids, deleted);
+        return deleted;
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void deleteWithdrawalRecord(Long id) {
+        WithdrawalRecord record = withdrawalRecordMapper.selectById(id);
+        if (record != null) {
+            earningsRecordMapper.delete(new LambdaQueryWrapper<EarningsRecord>()
+                    .eq(EarningsRecord::getUserId, record.getUserId())
+                    .eq(EarningsRecord::getType, 3)
+                    .eq(EarningsRecord::getAmount, record.getAmount())
+                    .likeRight(EarningsRecord::getCreateTime, record.getCreateTime().toLocalDate().toString()));
+        }
+
+        withdrawalRecordMapper.deleteById(id);
+        log.info("管理员删除单条提现记录，id={}", id);
+    }
+
     /**
      * WithdrawalRecord 转为 VO，并填充文本字段
      */

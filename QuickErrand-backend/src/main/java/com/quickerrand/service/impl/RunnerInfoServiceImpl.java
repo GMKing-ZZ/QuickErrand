@@ -64,15 +64,11 @@ public class RunnerInfoServiceImpl extends ServiceImpl<RunnerInfoMapper, RunnerI
         RunnerInfo existingInfo = this.getOne(queryWrapper);
 
         if (existingInfo != null) {
-            // 如果已认证，不允许重复申请
-            if (existingInfo.getCertStatus() == 2) {
-                throw new BusinessException("您已经是认证跑腿员，无需重复申请");
-            }
             // 如果正在审核中，不允许重复申请
             if (existingInfo.getCertStatus() == 1) {
                 throw new BusinessException("您的认证申请正在审核中，请耐心等待");
             }
-            // 如果之前被驳回，允许重新申请，更新信息
+            // 如果已认证或被驳回，允许重新申请，更新信息
             existingInfo.setRealName(applyDTO.getRealName());
             existingInfo.setIdCard(applyDTO.getIdCard());
             existingInfo.setIdCardFront(applyDTO.getIdCardFront());
@@ -430,6 +426,54 @@ public class RunnerInfoServiceImpl extends ServiceImpl<RunnerInfoMapper, RunnerI
 
         log.info("获取跑腿员公开信息，跑腿员ID：{}", runnerUserId);
         return vo;
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void deleteAuthApplication(Long runnerInfoId) {
+        if (runnerInfoId == null) {
+            throw new BusinessException("跑腿员信息ID不能为空");
+        }
+
+        RunnerInfo runnerInfo = this.getById(runnerInfoId);
+        if (runnerInfo == null) {
+            throw new BusinessException("认证申请记录不存在");
+        }
+
+        if (runnerInfo.getCertStatus() == 2) {
+            User user = userService.getById(runnerInfo.getUserId());
+            if (user != null && user.getUserType() == 2) {
+                user.setUserType(1);
+                userService.updateById(user);
+            }
+        }
+
+        this.removeById(runnerInfoId);
+        log.info("删除认证申请记录，runnerInfoId={}, userId={}", runnerInfoId, runnerInfo.getUserId());
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void batchDeleteAuthApplications(java.util.List<Long> runnerInfoIds) {
+        if (runnerInfoIds == null || runnerInfoIds.isEmpty()) {
+            throw new BusinessException("删除ID列表不能为空");
+        }
+
+        for (Long runnerInfoId : runnerInfoIds) {
+            RunnerInfo runnerInfo = this.getById(runnerInfoId);
+            if (runnerInfo != null) {
+                if (runnerInfo.getCertStatus() == 2) {
+                    User user = userService.getById(runnerInfo.getUserId());
+                    if (user != null && user.getUserType() == 2) {
+                        user.setUserType(1);
+                        userService.updateById(user);
+                    }
+                }
+            }
+        }
+
+        this.removeByIds(runnerInfoIds);
+        log.info("批量删除认证申请记录，数量={}", runnerInfoIds.size());
     }
 
 }

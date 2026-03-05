@@ -74,7 +74,7 @@
         </el-table-column>
         <el-table-column prop="createTime" label="申请时间" width="180" sortable align="center" />
         <el-table-column prop="certTime" label="认证时间" width="180" align="center" />
-        <el-table-column label="操作" width="150" fixed="right" align="center">
+        <el-table-column label="操作" width="200" fixed="right" align="center">
           <template #default="{ row }">
             <div class="action-buttons">
               <el-button
@@ -89,6 +89,13 @@
                 @click="handleApprove(row)"
               >
                 审核
+              </el-button>
+              <el-button
+                type="text"
+                class="delete-btn"
+                @click="handleDelete(row)"
+              >
+                删除
               </el-button>
             </div>
           </template>
@@ -222,7 +229,7 @@
 import { ref, reactive, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Setting, Checked } from '@element-plus/icons-vue'
-import { getAuthApplicationList, approveAuth, batchDeleteAuthApplications } from '@/api/runnerAuth'
+import { getAuthApplicationList, approveAuth, batchDeleteAuthApplications, deleteAuthApplication } from '@/api/runnerAuth'
 import PageHeader from '@/components/PageHeader.vue'
 
 const loading = ref(false)
@@ -406,6 +413,27 @@ const handleBatchDelete = () => {
     }
   }).catch(() => {})
 }
+
+const handleDelete = (row) => {
+  ElMessageBox.confirm(
+    `确定要删除该认证申请记录吗？此操作不可恢复！`,
+    '警告',
+    {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      type: 'error'
+    }
+  ).then(async () => {
+    try {
+      await deleteAuthApplication(row.id)
+      ElMessage.success('删除成功')
+      loadData()
+    } catch (error) {
+      console.error('删除失败:', error)
+      ElMessage.error('删除失败')
+    }
+  }).catch(() => {})
+}
 </script>
 
 <style scoped>
@@ -473,5 +501,13 @@ const handleBatchDelete = () => {
 .batch-delete-btn:hover {
   box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35) !important;
   transform: translateY(-1px);
+}
+
+.delete-btn {
+  color: #ef4444 !important;
+}
+
+.delete-btn:hover {
+  color: #dc2626 !important;
 }
 </style>

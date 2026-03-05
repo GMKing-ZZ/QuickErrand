@@ -58,3 +58,17 @@ temp/
 config/
 LogFiles/
 WebThreatDefSvc/
+
+# Uni-app specific
+QuickErrand-app/unpackage/
+!.QuickErrand-app/unpackage/README.md
+
+# Maven
+QuickErrand-backend/target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Backend
+*.class
+*.log
+*.jar
+*.war

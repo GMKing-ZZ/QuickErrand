@@ -12,6 +12,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+import java.util.Map;
+
 /**
  * 管理员跑腿员认证管理控制器
  *
@@ -43,6 +46,21 @@ public class AdminRunnerAuthController {
     @PostMapping("/approve")
     public Result<Void> approveAuth(@Validated @RequestBody RunnerAuthApprovalDTO approvalDTO) {
         runnerInfoService.approveAuth(approvalDTO);
+        return Result.success();
+    }
+
+    @ApiOperation("删除认证申请记录")
+    @DeleteMapping("/{id}")
+    public Result<Void> deleteAuthApplication(@PathVariable Long id) {
+        runnerInfoService.deleteAuthApplication(id);
+        return Result.success();
+    }
+
+    @ApiOperation("批量删除认证申请记录")
+    @DeleteMapping("/batch")
+    public Result<Void> batchDeleteAuthApplications(@RequestBody Map<String, List<Long>> request) {
+        List<Long> ids = request.get("ids");
+        runnerInfoService.batchDeleteAuthApplications(ids);
         return Result.success();
     }
 }
